@@ -15,6 +15,24 @@ is not allowed to read its own `content/*.md` (or its fonts), so you would get
 stale text and cards that do nothing. If that happens the page now says so in a
 black bar along the bottom rather than failing quietly.
 
+## Editing in the browser
+
+Double-click `edit.command`. It serves the site at `localhost:8090` with an edit
+bar in the corner. The pages on disk do not change; `tools/edit-server.py` adds
+the bar only to what it serves.
+
+1. Open a card the normal way if you want to edit its body.
+2. Press **E**. Text gets dashed outlines; click and type. Changed blocks turn yellow.
+3. Press **Send to Claude**. The batch lands in `edits/pending/` (gitignored).
+4. In Claude Code, run `/apply-edits`. Claude writes the change into the
+   markdown, keeping links and asides. The page reloads itself when the queue empties.
+
+**+ Update** adds an empty bullet at the top of *Current thoughts & Updates*;
+type into it and send it like any other edit.
+
+While editing is on, clicks do not open cards or follow links. Press E again to
+switch it off.
+
 ## Writing
 
 Everything you'd want to reword lives in `content/*.md` — one file per card,
