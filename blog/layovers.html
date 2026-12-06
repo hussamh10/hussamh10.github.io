@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="format-detection" content="telephone=no" />
+<title>Layovers</title>
+<meta name="description" content="Three in the morning in the Abu Dhabi airport, between a childhood home and a flight to the US." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!--
+  Font substitutes for the paid faces used on practicaltypography.com:
+    Equity   (body serif)     -> Charis SIL, a Charter derivative. Charter is
+                                the free text serif Butterick himself hands out.
+    Advocate (display, caps)  -> Canela, from res/westwinds/Canela.otf.
+    Urdu                      -> Noto Nastaliq Urdu.
+
+  NOTE: that Canela file is a TRIAL font (Canela Cond Thin Trial). A trial
+  licence covers mockups, not a live site. Marcellus is the free flared serif
+  standing behind it: delete the @font-face below and the page still looks
+  right.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Charis+SIL:ital,wght@0,400;0,700;1,400;1,700&family=Marcellus&family=Noto+Nastaliq+Urdu:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+@font-face {
+  font-family: "Canela Trial";
+  src: url("res/westwinds/Canela.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ------------------------------------------------------------------
+   Scale. The reference sets the root at 24px on a wide screen and 18px
+   on a phone. It interpolates with 2.4vw in between, which collapses to
+   ~12px just above its 520px breakpoint; clamp() keeps the two endpoints
+   and removes that hole.
+
+   ------------------------------------------------------------------ */
+html {
+  font-size: clamp(18px, 2.4vw, 24px);
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 1000px;
+  min-height: 100%;
+  background: #fff;
+  color: #000;
+  font-family: "Charis SIL", Charter, "Bitstream Charter", Georgia, serif;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  font-variant-numeric: oldstyle-nums;
+  -webkit-font-smoothing: subpixel-antialiased;
+}
+
+/* Two columns: a 12rem gutter for the margin notes, then the text.
+   This used to be an absolutely positioned gutter, which is how the
+   reference does it. Safari then paints a text selection clear across the
+   containing block, so highlighting two paragraphs floods the whole
+   gutter yellow. A grid keeps the selection on the words. */
+#content {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  padding: 3rem 0 4rem 0;
+  margin-right: 2.5rem;
+}
+
+main { grid-column: 2; }
+
+/* ---------------------------- title ---------------------------- */
+
+topic {
+  display: block;
+  font-family: "Canela Trial", Marcellus, "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: 2.9rem;
+  line-height: 1.1;
+  letter-spacing: 0.005em;
+  hyphens: none;
+  border-top: 1px solid #333;
+  padding-top: 0.35rem;
+  margin-bottom: 2.2rem;
+}
+
+/* ------------------------- margin column ------------------------ */
+
+title-block, aside {
+  display: block;
+  text-align: right;
+  font-variant-numeric: normal;
+}
+
+/* One hairline runs across the page; the gutter breaks it, nothing more. */
+title-block {
+  grid-column: 1;
+  margin: 0 2rem 0 2.5rem;
+  border-top: 1px solid #333;
+  padding-top: 0.35rem;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+/* Side notes. Put one inside <main>, just before the paragraph it belongs
+   to; it floats out into the gutter:  <aside><p>note text</p></aside>  */
+aside {
+  float: left;
+  clear: left;
+  width: 10rem;
+  margin-left: -12rem;
+  margin-bottom: 1rem;
+}
+
+aside p {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #667;
+  letter-spacing: 0.015em;
+  hyphens: none;
+}
+
+/* ----------------------------- text ----------------------------- */
+
+p {
+  margin-bottom: 1em;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  text-wrap: pretty;
+}
+
+p:last-child { margin-bottom: 0; }
+
+em { font-style: italic; }
+
+/* --------------------------- the couplet ------------------------ */
+
+/* An epigraph: it stands between the title and the first line of the essay,
+   so its rule goes underneath it. */
+.couplet {
+  margin-bottom: 2.6rem;
+  padding-bottom: 1.8rem;
+  border-bottom: 1px solid #ccc;
+}
+
+.couplet p {
+  font-family: "Noto Nastaliq Urdu", serif;
+  font-size: 1.15rem;
+  line-height: 2.5;
+  text-align: center;
+  hyphens: none;
+  margin-bottom: 0;
+}
+
+.couplet .attribution {
+  text-align: center;
+  margin-top: 0.6rem;
+  font-family: "Noto Nastaliq Urdu", serif;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: #667;
+}
+
+/* Dragging across the text used to sweep up the link sitting in the margin,
+   because it precedes the essay in the markup. Navigation is not prose. */
+title-block, .nav {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+::selection { background: #ffe15d; color: #000; }
+::-moz-selection { background: #ffe15d; color: #000; }
+
+/* ---------------------------- links ----------------------------- */
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+a:hover {
+  background: #fbf3f3;
+  border-radius: 8px;
+}
+
+a:active { color: #777; }
+
+/* Butterick marks a link with a small raised degree sign instead of an
+   underline. Only body links get it; navigation does not. */
+main p a:after {
+  content: "\FEFF°";
+  position: relative;
+  top: -0.10em;
+  margin-left: 0.10em;
+  font-size: 90%;
+  color: #933;
+  font-variant-numeric: normal;
+}
+
+/* ----------------------------- foot ----------------------------- */
+
+.nav {
+  margin-top: 3rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #ccc;
+  font-size: 0.8rem;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.03em;
+  color: #667;
+}
+
+/* --------------------------- narrow ----------------------------- */
+
+@media all and (max-width: 760px) {
+  #content {
+    margin: 1.5rem;
+    padding: 0 0 2.5rem 0;
+  }
+
+  topic { font-size: 2.2rem; }
+
+  #content {
+    display: block;
+  }
+
+  title-block, aside {
+    float: none;
+    width: 100%;
+    margin-left: 0;
+    text-align: left;
+  }
+
+  title-block {
+    border-top: 0;
+    margin: 0 0 1.6rem 0;
+    padding-top: 0;
+  }
+
+  /* A hemistich has to hold one line. The divisor is measured from the
+     longer of the two lines in this couplet: at full size it wants 239px,
+     which still fits a 320px screen. Below that the couplet shrinks with
+     the screen instead of wrapping. */
+  .couplet p {
+    font-size: min(1.15rem, calc((100vw - 3.6rem) / 12.5));
+  }
+
+  aside {
+    margin: 1.5rem 0;
+    padding: 0.3rem 0.5rem;
+    background: #fefefe;
+    border: 1px solid #ccc;
+    border-left: 3px solid #ccc;
+  }
+}
+
+/* ----------------------------- print ---------------------------- */
+
+@media print {
+  #content { margin: 0; padding: 0; }
+  title-block, .nav { display: none; }
+  a:after { content: none; }
+}
+</style>
+</head>
+
+<body>
+<div id="content">
+
+  <title-block>
+    <p><a href="index.html">back</a></p>
+  </title-block>
+
+  <main>
+    <topic>Layovers</topic>
+
+    <div class="couplet" lang="ur" dir="rtl">
+      <p>نہیں نگاہ میں منزل تو جستجو ہی سہی<br />نہیں وصال میسر تو آرزو ہی سہی</p>
+      <p class="attribution">فیض احمد فیض</p>
+    </div>
+
+    <p>It is 3:23 AM and I am at a layover in the Abu Dhabi airport. I&rsquo;m travelling from my childhood home to the US. I&rsquo;m sitting on a fake leather chair with cold steel armrests stinging my skin, I remember the warm hug of a forgotten lover. My thoughts are becoming threads behind my eyes. I want to hold on to them but I doubt a third coffee will help. Still, I&rsquo;m the most comfortable here. Airports are like Barzakh.</p>
+
+    <p>Barzakh is where you go after dying. I think about my death a lot, I imagine the final breath wheezing out of my limp body and with it my soul dripping down into the earth. Resting at a place without time, just before my life is judged. I see all the episodes of running from one place to another, growing and becoming someone I wanted to be, the gallons of chlorine ingested in the nauseating blue pool I learned to swim in, the dusty books in the corner of my bedroom half-read perhaps with words that could have changed my life; all mementos of an optimized life that was preparing to do something important.</p>
+
+    <p>I often wonder if it all had been meaningless, whether the empty wrappers of plastic flavored protein bars in the bottom of my trash bag are truly purposeless now. I learned how to swim. I read so many books. I have eaten so many protein bars, to do what? There is this wedge in my brain that things have to be there to do something and yet there is a realization that there is no final fight sequence. Nothing to show for it. But perhaps Barzakh is what makes it meaningful, perhaps while my soul can look back at it, my life has purpose. Like with your friends, huddled in the chilly parking lot outside the cinema where you had just watched a movie, the pictures only become meaningful in talking about it.</p>
+
+    <p>On the spotless marble floor I hear clops of heels. A lady is passing by. I smell her jasmine perfume; the same smell as the night blossoming jasmine tree I once hid under at my grandmother&rsquo;s house decades ago. It became a memory today, a scent, years after I first smelled it. The damp smell of rain soaked red bricks, the muttering of the pigeons, and the earthy taste of monsoon only became my childhood years later when I had lost it.</p>
+
+    <p>A few hours ago, as we were landing, I spotted the airport on the outskirts of this city, away from all life, all time. I am afraid airports are the only Barzakh there is. I cling to this timeless place, my entire life laid out behind me. All routine confiscated at the fluorescent security checkpoints. My identity is suspended for a few hours, held back at passport control. My soul might not look back in Barzakh, but perhaps I can pretend and make meaning of my life right now.</p>
+
+    <p>My eyelids have become too heavy to hold open. I watch a child running against the escalator, going nowhere, his empty hands off the railing. Mine grip my luggage. Eyes closed, I dream of my life.</p>
+
+    <div class="nav"><a href="index.html">&#8249;&nbsp;blog</a></div>
+  </main>
+
+</div>
+</body>
+</html>

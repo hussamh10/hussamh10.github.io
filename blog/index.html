@@ -85,10 +85,10 @@
       }
 
       /* ── dropped on the desk rather than set in a grid ──
-         Four fixed nudges. Neighbours in a column are pushed apart rather than
-         together, so no cover lands on another; the stagger between them is
-         what stops the four reading as a grid. Transforms move nothing in the
-         layout, which is why the gap above carries the slack. */
+         One fixed nudge per cover. Neighbours in a column are pushed apart
+         rather than together, so no cover lands on another; the stagger
+         between them is what stops them reading as a grid. Transforms move
+         nothing in the layout, which is why the gap above carries the slack. */
       .post:nth-child(1) {
         transform: rotate(-5deg) translate(-0.9rem, 0.6rem);
       }
@@ -100,6 +100,11 @@
       }
       .post:nth-child(4) {
         transform: rotate(-3deg) translate(1.7rem, -0.5rem);
+      }
+      /* Left column again, a row below cover 3, so this one is pushed down
+         as well: the two never close the gap between them. */
+      .post:nth-child(5) {
+        transform: rotate(4deg) translate(-0.7rem, 1.3rem);
       }
 
       @media (max-width: 700px) {
@@ -132,6 +137,9 @@
     <a class="home" href="/">← home</a>
 
     <nav class="posts" aria-label="Posts">
+      <a class="post" href="layovers.html">
+        <img src="res/squares/layovers.webp" alt="Layovers" decoding="async" />
+      </a>
       <a class="post" href="lemon-biscuit-man.html">
         <img src="res/squares/lemon-biscuit-man.webp" alt="Lemon Biscuit Man" decoding="async" />
       </a>
